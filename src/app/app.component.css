@@ -1,0 +1,12 @@
+.main-container {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  padding-top: 60px; /* Account for fixed header */
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    padding-top: 50px; /* Account for smaller fixed header on mobile */
+  }
+}

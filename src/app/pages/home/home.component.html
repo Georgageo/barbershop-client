@@ -1,0 +1,224 @@
+<div class="single-page-container">
+  <!-- Social Media Sidebar -->
+  <!-- <div class="social-sidebar">
+    <div class="social-text">OUR SOCIALS</div>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/gossheep_barbershop/" class="social-icon" aria-label="Instagram">
+        <i class="pi pi-instagram"></i>
+      </a>
+      
+      <a href="https://www.facebook.com/people/Gossheep-Barbershop/61583060372738" class="social-icon" aria-label="Facebook">
+        <i class="pi pi-facebook"></i>
+      </a>
+    </div>
+  </div> -->
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <h1 class="brand-title">Gossheep Barbershop</h1>
+    
+    <div class="logo-container">
+      <img src="assets/images/logo.png" alt="Gossheep Barbershop" class="logo">
+      <!-- <div class="barber-logo">
+        <div class="barber-pole">
+          <div class="pole-stripe red"></div>
+          <div class="pole-stripe white"></div>
+          <div class="pole-stripe blue"></div>
+        </div>
+        <div class="logo-text-top">DS BARBERS</div>
+        <div class="logo-text-left">EST 2019</div>
+        <div class="logo-text-bottom">HAIR & BEARD TRIMS</div>
+        <div class="logo-star">★</div>
+      </div> -->
+    </div>
+    
+    <a href="#contact" class="book-btn">BOOK NOW</a>
+  </section>
+
+   <!-- Gallery Section -->
+   <section id="gallery" class="gallery-section">
+    <h1>Gallery</h1>
+    <div class="gallery-images">
+      <img 
+        *ngFor="let image of haircutImages" 
+        [src]="image" 
+        [alt]="'Haircut example ' + image"
+        class="gallery-image"
+      />
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <h1>Our Services</h1>
+    <p *ngIf="servicesLoading" class="services-loading">Φόρτωση υπηρεσιών...</p>
+    <p *ngIf="servicesError" class="services-error">{{ servicesError }}</p>
+    <div class="services-list" *ngIf="!servicesLoading && !servicesError">
+      <div *ngFor="let service of services" class="service-card">
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description || '—' }}</p>
+        <div class="service-price">{{ service.priceCents / 100 | number:'1.2-2' }}€</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Section -->
+  <section id="products" class="product-section">
+    <h1>Our Products</h1>
+    <div class="product-content">
+      <p>
+        Discover our premium selection of barbering products and grooming essentials.
+      </p>
+      <div class="products-grid">
+        <div *ngFor="let product of products" class="product-card">
+          <img *ngIf="product.image" [src]="product.image" [alt]="product.name" class="product-image">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div *ngIf="product.price" class="product-price">{{ product.price }}€</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <h1>About DS Barbers</h1>
+    <div class="about-content">
+      <p>
+        DS Barbers has been serving the community since 2019, providing premium 
+        haircuts, traditional straight razor shaves, and expert beard grooming services.
+      </p>
+      <p>
+        Our skilled barbers combine traditional techniques with modern styling to 
+        deliver the perfect look for every client. We take pride in our craft and 
+        attention to detail, ensuring each visit is an exceptional experience.
+      </p>
+      <p>
+        Step into our barbershop and experience the art of traditional barbering 
+        in a modern, comfortable environment.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h1>Contact Us</h1>
+    <div class="contact-content">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Visit us at our location or book an appointment online.</p>
+        <div class="contact-details">
+          <p><strong>Διεύθυνση:</strong> Ανατολικής Θράκης 2, Κάτω Τούμπα</p>
+          <p><strong>Τηλέφωνο:</strong> 2312002245</p>
+          <!-- <p><strong>Email:</strong> infodsbarbers.com</p> -->
+          <p><strong>Ώρες λειτουργίας:</strong> {{ openingHoursFormatted }}</p>
+        </div>
+        <div class="social-container">
+          <div class="social-text">OUR SOCIALS:</div>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/gossheep_barbershop/" class="social-icon social-icon-instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <i class="pi pi-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/people/Gossheep-Barbershop/61583060372738" class="social-icon social-icon-facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <i class="pi pi-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h2>Book Appointment</h2>
+        <div *ngIf="!auth.isLoggedIn()" class="book-login-required">
+          <p>Για να κάνετε κράτηση πρέπει να συνδεθείτε στον λογαριασμό σας.</p>
+          <div class="book-login-actions">
+            <a routerLink="/login" class="book-btn book-btn-secondary">Σύνδεση</a>
+            <a routerLink="/register" class="book-btn">Εγγραφή</a>
+          </div>
+        </div>
+        <div *ngIf="auth.isLoggedIn()" class="my-appointments-block">
+          <h3 class="my-appointments-title">Οι κρατήσεις μου</h3>
+          <p *ngIf="myAppointmentsLoading" class="booking-loading">Φόρτωση κρατήσεων...</p>
+          <p *ngIf="myAppointmentsError" class="booking-error">{{ myAppointmentsError }}</p>
+          <p *ngIf="!myAppointmentsLoading && !myAppointmentsError && myAppointments.length === 0" class="my-appointments-empty">Δεν έχετε κρατήσεις.</p>
+          <ul *ngIf="!myAppointmentsLoading && !myAppointmentsError && myAppointments.length > 0" class="my-appointments-list">
+            <li *ngFor="let app of myAppointments" class="my-appointment-item">
+              <span class="my-appointment-photo-wrap">
+                <img *ngIf="appointmentBarberImageUrl(app)" [src]="appointmentBarberImageUrl(app)" alt="" class="my-appointment-photo" />
+                <span *ngIf="!appointmentBarberImageUrl(app)" class="my-appointment-initials">{{ (app.barber.user.firstName?.charAt(0) || '') + (app.barber.user.lastName?.charAt(0) || '') }}</span>
+              </span>
+              <span class="my-appointment-details">
+                <strong>{{ app.service.name }}</strong> — {{ app.barber.user.firstName }} {{ app.barber.user.lastName }}<br />
+                <span class="my-appointment-datetime">{{ formatAppointmentDate(app.startAt) }}</span><br />
+                <span class="my-appointment-status">{{ statusLabel(app.status) }}</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+        <form *ngIf="auth.isLoggedIn()" (ngSubmit)="onSubmitBooking()">
+          <div class="form-field">
+            <label for="appointment-service">1. Υπηρεσία</label>
+            <select id="appointment-service" [(ngModel)]="selectedService" (change)="onServiceChange()" name="service" required>
+              <option value="">Επιλέξτε υπηρεσία</option>
+              <option *ngFor="let service of services" [value]="service.id">
+                {{ service.name }} — {{ service.priceCents / 100 | number:'1.2-2' }}€ ({{ service.durationMinutes }} λεπτά)
+              </option>
+            </select>
+          </div>
+          <div class="form-field" *ngIf="selectedService">
+            <label>2. Κουρέας</label>
+            <p *ngIf="barbersLoading" class="booking-loading">Φόρτωση κουρεών...</p>
+            <p *ngIf="barbersError" class="booking-error">{{ barbersError }}</p>
+            <div *ngIf="!barbersLoading && !barbersError && barbers.length" class="barber-cards">
+              <button
+                type="button"
+                *ngFor="let barber of barbers"
+                class="barber-card"
+                [class.barber-card-selected]="selectedBarber === barber.id"
+                (click)="selectedBarber = barber.id; onBarberChange()"
+              >
+                <span class="barber-card-photo-wrap">
+                  <img *ngIf="barberImageUrl(barber)" [src]="barberImageUrl(barber)" [alt]="barber.user.firstName + ' ' + barber.user.lastName" class="barber-card-photo" />
+                  <span *ngIf="!barberImageUrl(barber)" class="barber-card-initials">{{ (barber.user.firstName?.charAt(0) || '') + (barber.user.lastName?.charAt(0) || '') }}</span>
+                </span>
+                <span class="barber-card-name">{{ barber.user.firstName }} {{ barber.user.lastName }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="datetime-container" *ngIf="selectedBarber">
+            <div class="datetime-field">
+              <label for="appointment-date">3. Ημερομηνία</label>
+              <select id="appointment-date" [(ngModel)]="selectedDay" (change)="onDayChange()" name="day" required>
+                <option *ngFor="let day of availableDays" [value]="day.value">
+                  {{ day.label }}
+                </option>
+              </select>
+            </div>
+            <div class="datetime-field">
+              <label for="appointment-time">4. Ώρα</label>
+              <select id="appointment-time" [(ngModel)]="selectedTime" name="time" required
+                [disabled]="availabilityLoading || getAvailableTimeSlots().length === 0">
+                <option value="">Επιλέξτε ώρα</option>
+                <option *ngFor="let time of getAvailableTimeSlots()" [value]="time">
+                  {{ time }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <p *ngIf="availabilityLoading" class="booking-loading">Φόρτωση διαθεσίμων ωρών...</p>
+          <p *ngIf="availabilityError" class="booking-error">{{ availabilityError }}</p>
+          <div class="form-field">
+            <label for="appointment-notes">Σημειώσεις (προαιρετικό)</label>
+            <textarea id="appointment-notes" placeholder="Οποιαδήποτε σημείωση για το ραντεβού" rows="3" [(ngModel)]="bookingNotes" name="notes"></textarea>
+          </div>
+          <p *ngIf="submitError" class="booking-error">{{ submitError }}</p>
+          <p *ngIf="bookingSuccess" class="booking-success">{{ bookingSuccess }}</p>
+          <button type="submit" class="book-btn" [disabled]="submitLoading || !selectedTime">
+            {{ submitLoading ? 'Αποστολή...' : 'BOOK NOW' }}
+          </button>
+        </form>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- Footer -->
+</div>

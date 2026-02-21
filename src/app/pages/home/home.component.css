@@ -1,0 +1,1266 @@
+.single-page-container {
+  position: relative;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  padding-top: 60px; /* Account for fixed header */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Social Sidebar */
+.social-sidebar {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.social-text {
+  /* writing-mode: vertical-rl; */
+  /* text-orientation: mixed; */
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+.social-container {
+  margin-top: 2rem;
+}
+
+.social-icons {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.social-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.social-icon:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+.social-icon i {
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.social-icon:hover i {
+  transform: scale(1.1);
+}
+
+.social-icon-instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+}
+
+.social-icon-instagram:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 8px 25px rgba(225, 48, 108, 0.4);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.social-icon-facebook {
+  background: #1877f2;
+  border-color: transparent;
+}
+
+.social-icon-facebook:hover {
+  background: #1877f2;
+  box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.social-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Razor Decorations */
+.razor-left,
+.razor-right {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.razor-left {
+  left: 0;
+}
+
+.razor-right {
+  right: 0;
+}
+
+.razor-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  /* min-height: 100vh; */
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-title {
+  font-size: 6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.logo-container {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-container .logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.barber-logo {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.barber-pole {
+  width: 40px;
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.pole-stripe {
+  width: 100%;
+  height: 33.33%;
+  position: absolute;
+}
+
+.pole-stripe.red {
+  background: #dc2626;
+  top: 0;
+}
+
+.pole-stripe.white {
+  background: #fff;
+  top: 33.33%;
+}
+
+.pole-stripe.blue {
+  background: #1e40af;
+  top: 66.66%;
+}
+
+.logo-text-top {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.logo-text-left {
+  position: absolute;
+  left: -60px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.logo-text-bottom {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.logo-star {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.book-btn {
+  margin-top: 3rem;
+  padding: 1rem 3rem;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  width: auto;
+}
+
+.book-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Services Section */
+.services-section {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-section h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.services-loading {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+.services-error {
+  text-align: center;
+  color: #f87171;
+  margin-bottom: 1rem;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.service-card {
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.service-card p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  font-size: 1rem;
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.service-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gallery Section */
+.gallery-section {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gallery-section h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.gallery-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s, opacity 0.3s;
+  cursor: pointer;
+}
+
+.gallery-image:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.service-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+}
+
+.service-overlay {
+  width: 100%;
+}
+
+.service-overlay h2 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+/* Haircuts Gallery */
+.haircuts-gallery {
+  width: 100%;
+  min-height: 400px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.haircuts-gallery .service-overlay {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 2;
+}
+
+.haircuts-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 4rem;
+}
+
+.haircut-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s, opacity 0.3s;
+  cursor: pointer;
+}
+
+.haircut-image:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+  .haircuts-images {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-top: 2rem;
+  }
+  
+  .haircut-image {
+    height: 250px;
+  }
+}
+
+.shaves .service-image-placeholder {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+/* Product Section */
+.product-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.product-section h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.product-content {
+  text-align: center;
+}
+
+.product-content > p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.product-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.product-card h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.product-card p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  font-size: 1rem;
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* About Section */
+.about-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.about-section h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.about-content {
+  line-height: 1.8;
+}
+
+.about-content p {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+}
+
+/* Contact Section */
+.contact-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-section h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.contact-info h2,
+.contact-form h2 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.contact-details p {
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.datetime-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.form-field select {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+.form-field select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.form-field select option {
+  background: #000;
+  color: #fff;
+  padding: 0.5rem;
+}
+
+.datetime-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.datetime-field label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.datetime-container select {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+.datetime-container select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.datetime-container select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.datetime-container select option {
+  background: #000;
+  color: #fff;
+  padding: 0.5rem;
+}
+
+.booking-loading {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.booking-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: #e57373;
+}
+
+.booking-success {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: #81c784;
+}
+
+/* Barber selection cards (with photo) */
+.barber-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.barber-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: inherit;
+}
+
+.barber-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.barber-card-selected {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.barber-card-photo-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.barber-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.barber-card-initials {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.barber-card-name {
+  font-size: 0.9rem;
+  text-align: center;
+  max-width: 100px;
+}
+
+/* My appointments list */
+.my-appointments-block {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.my-appointments-title {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.my-appointments-empty {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+.my-appointments-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.my-appointment-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.my-appointment-item:last-child {
+  border-bottom: none;
+}
+
+.my-appointment-photo-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.my-appointment-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-appointment-initials {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.my-appointment-details {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.my-appointment-datetime {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.my-appointment-status {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.contact-form .book-btn {
+  margin-top: 1rem;
+}
+
+.contact-form .book-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.book-login-required {
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.book-login-required p {
+  margin: 0 0 1.25rem 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.book-login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.book-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.book-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 2rem 1rem;
+    min-height: auto;
+  }
+  
+  .brand-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+  
+  .logo-container {
+    margin: 1.5rem 0;
+  }
+  
+  .logo-container .logo {
+    max-width: 200px;
+  }
+  
+  .book-btn {
+    margin-top: 2rem;
+    padding: 0.875rem 2rem;
+    font-size: 0.9rem;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .services-section {
+    padding: 3rem 0;
+  }
+  
+  .services-showcase {
+    padding: 0 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .services-section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .services-section h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .services-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .service-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .service-card h3 {
+    font-size: 1.25rem;
+  }
+  
+  .service-price {
+    font-size: 1.25rem;
+  }
+  
+  .gallery-section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .gallery-section h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .gallery-images {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .gallery-image {
+    height: 250px;
+  }
+  
+  .product-section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .product-section h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .product-content > p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .product-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .product-card h3 {
+    font-size: 1.25rem;
+  }
+  
+  .product-card p {
+    font-size: 0.9rem;
+  }
+  
+  .about-section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .about-section h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .about-content p {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .contact-section {
+    padding: 4rem 1.5rem;
+  }
+  
+  .contact-section h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .contact-info h2,
+  .contact-form h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .contact-details p {
+    font-size: 0.9rem;
+    margin-bottom: 0.875rem;
+    word-break: break-word;
+  }
+  
+  .social-icons {
+    gap: 1rem;
+  }
+  
+  .social-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .social-icon i {
+    font-size: 1.25rem;
+  }
+  
+  .contact-form input,
+  .contact-form textarea {
+    padding: 0.875rem;
+    font-size: 0.95rem;
+  }
+  
+  .datetime-container {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+  
+  .contact-form .book-btn {
+    width: 100%;
+  }
+  
+  .social-sidebar {
+    display: none;
+  }
+  
+  .razor-left,
+  .razor-right {
+    display: none;
+  }
+  
+  .haircuts-gallery {
+    padding: 1.5rem;
+    min-height: 300px;
+  }
+  
+  .haircuts-gallery .service-overlay {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+  
+  .haircuts-gallery .service-overlay h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .brand-title {
+    font-size: 1.75rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+  
+  .logo-container .logo {
+    max-width: 150px;
+  }
+  
+  .book-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  
+  .services-section {
+    padding: 2rem 0;
+  }
+  
+  .service-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .service-card h3 {
+    font-size: 1.1rem;
+  }
+  
+  .service-card p {
+    font-size: 0.9rem;
+  }
+  
+  .product-section {
+    padding: 3rem 1rem;
+  }
+  
+  .product-section h1 {
+    font-size: 1.75rem;
+  }
+  
+  .product-content > p {
+    font-size: 0.95rem;
+  }
+  
+  .product-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .product-card h3 {
+    font-size: 1.1rem;
+  }
+  
+  .product-card p {
+    font-size: 0.85rem;
+  }
+  
+  .about-section {
+    padding: 3rem 1rem;
+  }
+  
+  .about-section h1 {
+    font-size: 1.75rem;
+  }
+  
+  .about-content p {
+    font-size: 0.95rem;
+  }
+  
+  .contact-section {
+    padding: 3rem 1rem;
+  }
+  
+  .contact-section h1 {
+    font-size: 1.75rem;
+  }
+  
+  .contact-info h2,
+  .contact-form h2 {
+    font-size: 1.25rem;
+  }
+  
+  .contact-details p {
+    font-size: 0.85rem;
+  }
+  
+  .haircuts-gallery {
+    padding: 1rem;
+  }
+  
+  .haircuts-gallery .service-overlay h2 {
+    font-size: 1.25rem;
+  }
+  
+  .haircuts-images {
+    padding-top: 1.5rem;
+  }
+}

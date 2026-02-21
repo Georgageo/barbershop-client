@@ -1,0 +1,41 @@
+<header class="header">
+  <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Toggle menu">
+    <span *ngIf="!isMenuOpen" class="hamburger-line"></span>
+    <span *ngIf="!isMenuOpen" class="hamburger-line"></span>
+    <span *ngIf="!isMenuOpen" class="hamburger-line"></span>
+    <img *ngIf="isMenuOpen" src="assets/images/close-menu.png" alt="Close menu" class="close-menu-icon">
+  </button>
+  
+  <nav class="nav" [class.menu-open]="isMenuOpen">
+    <a href="#home" (click)="scrollToSection($event, 'home')">HOME</a>
+    <a href="#gallery" (click)="scrollToSection($event, 'gallery')">GALLERY</a>
+    <a href="#services" (click)="scrollToSection($event, 'services')">SERVICES</a>
+    <a href="#products" (click)="scrollToSection($event, 'products')">PRODUCTS</a>
+    <a href="#about" (click)="scrollToSection($event, 'about')">ABOUT</a>
+    <a href="#contact" (click)="scrollToSection($event, 'contact')">CONTACT</a>
+    <ng-container *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/login" (click)="closeMenu()" class="nav-auth">Login</a>
+      <a routerLink="/register" (click)="closeMenu()" class="nav-auth">Register</a>
+    </ng-container>
+    <div *ngIf="auth.isLoggedIn()" class="header-user-wrap">
+      <button
+        type="button"
+        class="header-user-btn"
+        (click)="toggleUserMenu()"
+        [attr.aria-expanded]="userMenuOpen"
+        aria-label="Λογαριασμός"
+      >
+        {{ auth.getInitials() }}
+      </button>
+      <div *ngIf="userMenuOpen" class="header-user-overlay" (click)="closeUserMenu()" aria-hidden="true"></div>
+      <div *ngIf="userMenuOpen" class="header-user-menu" role="menu">
+        <div class="header-user-email" [title]="auth.currentUser()?.email">{{ auth.currentUser()?.email }}</div>
+        <button type="button" (click)="closeUserMenu(); auth.logout()" class="header-user-logout" role="menuitem">
+          Αποσύνδεση
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="menu-overlay" [class.active]="isMenuOpen" (click)="closeMenu()"></div>
+</header>

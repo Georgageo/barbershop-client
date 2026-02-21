@@ -1,0 +1,21 @@
+<section class="admin">
+  <h2>Admin Dashboard</h2>
+  <p class="subtitle">
+    Welcome, {{ ownerName }}. Here is a quick overview of your portal.
+  </p>
+
+  <div class="widgets">
+    <div class="widget-card" *ngFor="let widget of widgets">
+      <h3>{{ widget.title }}</h3>
+      <span class="value">{{ widget.value }}</span>
+      <p>{{ widget.description }}</p>
+    </div>
+  </div>
+
+  <section class="admin-actions">
+    <h3>Quick Actions</h3>
+    <button class="secondary-btn">Manage Users</button>
+    <button class="secondary-btn">View Logs</button>
+    <button class="secondary-btn">System Settings</button>
+  </section>
+</section>

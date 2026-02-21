@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="auth-title">Εγγραφή</h1>
+    <p class="auth-subtitle">Δημιουργήστε λογαριασμό πελάτη</p>
+
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-firstName">Όνομα *</label>
+          <input
+            id="reg-firstName"
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+            autocomplete="given-name"
+            placeholder="Όνομα"
+          />
+        </div>
+        <div class="form-group">
+          <label for="reg-lastName">Επώνυμο *</label>
+          <input
+            id="reg-lastName"
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+            autocomplete="family-name"
+            placeholder="Επώνυμο"
+          />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email *</label>
+        <input
+          id="reg-email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          autocomplete="email"
+          placeholder="example@email.com"
+        />
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">Τηλέφωνο</label>
+        <input
+          id="reg-phone"
+          type="tel"
+          [(ngModel)]="phone"
+          name="phone"
+          autocomplete="tel"
+          placeholder="231 123 4567"
+        />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Κωδικός * (min 6 χαρακτήρες)</label>
+        <input
+          id="reg-password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          autocomplete="new-password"
+          placeholder="••••••••"
+        />
+      </div>
+      <p class="auth-error" *ngIf="error">{{ error }}</p>
+      <button type="submit" class="auth-btn" [disabled]="loading">
+        {{ loading ? 'Εγγραφή...' : 'Εγγραφή' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Έχετε ήδη λογαριασμό;
+      <a routerLink="/login" class="auth-link">Σύνδεση</a>
+    </p>
+  </div>
+</div>
